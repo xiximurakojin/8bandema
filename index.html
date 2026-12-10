@@ -92,7 +92,6 @@ button:focus-visible{outline:3px solid var(--sign);outline-offset:2px}
 <main id="game" class="hide">
   <header class="bar"><div class="num">8</div><div><b id="dayLbl">1日目</b><span>今日のタイムライン</span></div><div class="dots" id="dots"></div><button class="zbtn" data-x="zukan">図鑑</button><button class="zbtn" data-x="ach">実績</button></header>
   <div id="feed"></div>
-  <div class="foot"><label><input type="checkbox" id="dbg"> 答えを表示する（開発用）</label><button class="btn" data-x="list" style="min-height:40px;padding:0 14px;font-size:13px">投稿一覧（開発用）</button></div>
   <button class="sleep" id="sleepBtn">寝る（次の日へ）</button>
 </main>
 
@@ -281,7 +280,7 @@ const ph=p=>p.img?`<button class="ph" data-img="${p.id}" aria-label="画像を�
 function render(){
   $("#dayLbl").textContent=day+"日目";
   $("#dots").innerHTML=Array.from({length:7},(_,i)=>`<i class="${i<day-1?"on":""}"></i>`).join("");
-  $("#feed").innerHTML=posts.map(p=>`<article class="post${$("#dbg").checked&&p.dema?" answer":""}">
+  $("#feed").innerHTML=posts.map(p=>`<article class="post">
     <div class="av" style="background:${p.acc[2]}">${esc(p.acc[0][0])}</div>
     <div style="flex:1"><div class="meta"><b>${esc(p.acc[0])}</b> @${esc(p.acc[1])}・${p.time}</div>
     <div class="txt">${esc(p.text)}</div>${ph(p)}
@@ -356,12 +355,11 @@ document.addEventListener("click",e=>{
   if(b.dataset.img!=null){const p=posts[b.dataset.img];return open(`<div class="lb">${p.file?pic(p.file,p.img):`<div class="ph">📷 ${esc(p.img)}</div>`}</div><div class="row"><button class="btn" data-x="cancel">閉じる</button></div>`)}
   const x=b.dataset.x;
   if(x==="cancel")close();else if(x==="send")send();else if(x==="reset"||x==="again")reset();
-  else if(x==="clear")clear();else if(x==="zukan")zukan();else if(x==="ach")ach();else if(x==="list")list();
+  else if(x==="clear")clear();else if(x==="zukan")zukan();else if(x==="ach")ach();
   else if(x==="next"){day++;build();render();close();cut(day+"日目")}
 });
 $("#ov").addEventListener("click",e=>{if(e.target.id==="ov")close()});
 addEventListener("keydown",e=>{if(e.key==="Escape")close()});
-$("#dbg").addEventListener("change",render);
 zc();check();
 }
 </script>
